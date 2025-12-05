@@ -1,0 +1,24 @@
+.error-msg {
+  color: red;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+ion-item {
+  margin-bottom: 8px;
+  --inner-padding-end: 10px;
+  border-radius: 8px;
+  --background: #292727;
+}
+
+ion-label h2 {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+ion-item.featured {
+  border-left: 4px solid #ffd700; /* gold highlight for featured */
+}
+
