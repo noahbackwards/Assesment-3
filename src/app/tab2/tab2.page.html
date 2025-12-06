@@ -1,17 +1,60 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Add Item</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <ion-item>
+      <ion-label position="stacked">Item Name *</ion-label>
+      <ion-input formControlName="item_name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Category *</ion-label>
+      <ion-select formControlName="category">
+        <ion-select-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Quantity *</ion-label>
+      <ion-input type="number" formControlName="quantity"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Price *</ion-label>
+      <ion-input type="number" formControlName="price"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Supplier Name *</ion-label>
+      <ion-input formControlName="supplier_name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Stock Status *</ion-label>
+      <ion-select formControlName="stock_status">
+        <ion-select-option *ngFor="let st of stockStatuses" [value]="st">{{ st }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Featured Item (0 for no, 1+ for stars)</ion-label>
+      <ion-input type="number" formControlName="featured_item"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Special Note</ion-label>
+      <ion-input formControlName="special_note"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Add Item
+    </ion-button>
+  </form>
+
 </ion-content>

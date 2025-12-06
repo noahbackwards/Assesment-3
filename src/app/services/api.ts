@@ -26,4 +26,9 @@ export class ApiService {
   getAll(): Observable<InventoryItem[]> {
     return this.http.get<InventoryItem[]>(`${this.endpoint}/`);
   }
+
+  create(item: InventoryItem): Observable<InventoryItem> {
+    return this.http.post<InventoryItem>(this.endpoint + '/', item);
+  }
 }
+

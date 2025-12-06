@@ -3,14 +3,12 @@
     <ion-title>Inventory</ion-title>
 
     <ion-buttons slot="end">
-      <!-- Refresh button -->
       <ion-button (click)="loadItems()">
-        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+        <ion-icon name="refresh-outline"></ion-icon>
       </ion-button>
 
-      <!-- Help button -->
       <ion-button (click)="openHelp()">
-        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+        <ion-icon name="help-circle-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -18,25 +16,48 @@
 
 <ion-content class="ion-padding">
 
+  <!-- Search Bar -->
+  <ion-item>
+    <ion-input
+      placeholder="Search by item name"
+      [(ngModel)]="searchName"
+      (ionChange)="search()">
+    </ion-input>
+
+    <ion-button fill="clear" slot="end" (click)="search()">
+      <ion-icon name="search-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  <!-- Loading spinner -->
   <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+  <!-- Error message -->
   <p *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</p>
 
-  <ion-list *ngIf="!loading">
-    <ion-item *ngFor="let item of items" [class.featured]="item.featured_item > 0">
+  <!-- Items List -->
+  <ion-list *ngIf="!loading && filteredItems.length > 0">
+    <ion-item 
+      *ngFor="let item of filteredItems" 
+      [class.featured]="item.featured_item > 0"
+      (click)="openDetails(item)"
+    >
       <ion-icon name="cube-outline" slot="start" color="primary"></ion-icon>
 
       <ion-label>
         <h2>
           {{ item.item_name || 'Unnamed Item' }}
-          <!-- Show star count for featured items -->
+
           <ng-container *ngIf="item.featured_item > 0">
-            <ion-icon *ngFor="let s of [].constructor(item.featured_item)" 
-                      name="star" color="warning"></ion-icon>
+            <ion-icon 
+              *ngFor="let s of [].constructor(item.featured_item)"
+              name="star"
+              color="warning"
+            ></ion-icon>
           </ng-container>
         </h2>
         <p>Category: {{ item.category }}</p>
         <p>Qty: {{ item.quantity }} | Price: ${{ item.price }}</p>
-        <p>Supplier: {{ item.supplier_name }}</p>
       </ion-label>
 
       <ion-badge [color]="getStatusColor(item.stock_status)">
@@ -44,5 +65,10 @@
       </ion-badge>
     </ion-item>
   </ion-list>
+
+  <!-- No results message -->
+  <p *ngIf="!loading && filteredItems.length === 0" class="ion-text-center">
+    No items match your search.
+  </p>
 
 </ion-content>
